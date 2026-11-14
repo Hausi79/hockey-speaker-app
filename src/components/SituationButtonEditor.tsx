@@ -199,8 +199,8 @@ export function SituationButtonEditor({
             </div>
             <p className="modal__hint">
               {playlistPlaybackOrder === 'random'
-                ? 'Wählt bei jedem Tap zufällig einen noch nicht gespielten Titel aus.'
-                : 'Spielt die Titel immer in der Playlist-Reihenfolge ab und beginnt nach dem letzten Titel wieder von vorne.'}
+                ? 'Wählt beim Tap einen noch nicht gewählten Titel und aktiviert die Zufallswiedergabe in Spotify.'
+                : 'Wählt beim Tap den nächsten noch nicht gewählten Titel und schaltet die Zufallswiedergabe in Spotify aus.'}
             </p>
             <div className="track-start-positions">
               <label>Startpunkte pro Titel (Sekunden ab Songbeginn)</label>

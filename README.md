@@ -128,10 +128,12 @@ Repository-Namen muss dieser Pfad entsprechend angepasst werden.
    Namen, eine Farbe, einen **Typ** sowie einen Spotify-Link zuweisen:
    - **🎵 Einzeltitel**: spielt immer denselben Song (z. B. Tor,
      Gegentor, Strafe, Strafe Gegner, Sieg, Spielende).
-   - **📃 Playlist**: wählt bei jedem Tap zufällig einen noch nicht
-     gespielten Titel aus der Playlist (z. B. Einlaufen, Pause,
-     Spielunterbruch), damit sich Songs innerhalb eines Spiels nicht
-     wiederholen.
+   - **📃 Playlist**: wählt bei jedem Tap einen noch nicht per Button
+     gestarteten Titel aus, je nach Einstellung zufällig oder in
+     Playlist-Reihenfolge. Spotify übernimmt beim Weiterlaufen die
+     entsprechende Zufalls- oder Listenwiedergabe und wiederholt die
+     Playlist am Ende. Automatisch weitergespielte Titel werden im
+     „bereits gespielt“-Verlauf von IceVibe nicht erfasst.
 
    Für die URI reicht der normale **"Link kopieren"** aus dem
    Spotify-Teilen-Menü (z. B. `https://open.spotify.com/track/...`

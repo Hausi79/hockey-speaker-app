@@ -182,6 +182,7 @@ export async function play(options?: {
   positionMs?: number;
   deviceId?: string;
   repeatState?: 'off' | 'context';
+  shuffleState?: boolean;
 }): Promise<void> {
   const deviceId = options?.deviceId ?? (await resolveTargetDeviceId());
   await transferPlaybackTo(deviceId);
@@ -197,6 +198,12 @@ export async function play(options?: {
     headers: { 'Content-Type': 'application/json' },
     body: Object.keys(body).length ? JSON.stringify(body) : undefined,
   });
+  if (options?.shuffleState !== undefined) {
+    await authorizedFetch(
+      `/me/player/shuffle?state=${options.shuffleState}&device_id=${encodeURIComponent(deviceId)}`,
+      { method: 'PUT' },
+    );
+  }
   if (options?.repeatState) {
     await authorizedFetch(
       `/me/player/repeat?state=${options.repeatState}&device_id=${deviceId}`,
@@ -282,6 +289,7 @@ export async function playPlaylistTrackAtPosition(
   playlistUri: string,
   trackUri: string,
   positionMs: number,
+  shuffle: boolean,
 ): Promise<void> {
   const deviceId = await resolveTargetDeviceId();
   await play({
@@ -290,6 +298,7 @@ export async function playPlaylistTrackAtPosition(
     positionMs,
     deviceId,
     repeatState: 'context',
+    shuffleState: shuffle,
   });
 }
 
