@@ -6,7 +6,7 @@ import {
   startLogin,
   SpotifyAuthError,
 } from '../spotify/auth';
-import { requirePremium, SpotifyApiError } from '../spotify/api';
+import { getUserProfile, SpotifyApiError } from '../spotify/api';
 import type { SpotifyUserProfile } from '../spotify/types';
 
 interface AuthState {
@@ -22,9 +22,9 @@ export function useSpotifyAuth() {
     error: null,
   });
 
-  const verifyPremium = useCallback(async () => {
+  const verifyLogin = useCallback(async () => {
     try {
-      const profile = await requirePremium();
+      const profile = await getUserProfile();
       setState({ status: 'logged-in', profile, error: null });
     } catch (err) {
       const message =
@@ -49,12 +49,12 @@ export function useSpotifyAuth() {
       }
 
       if (isLoggedIn()) {
-        await verifyPremium();
+        await verifyLogin();
       } else {
         setState({ status: 'logged-out', profile: null, error: null });
       }
     })();
-  }, [verifyPremium]);
+  }, [verifyLogin]);
 
   const login = useCallback(() => {
     startLogin().catch((err) => {
@@ -71,5 +71,5 @@ export function useSpotifyAuth() {
     setState({ status: 'logged-out', profile: null, error: null });
   }, []);
 
-  return { ...state, login, logout, retry: verifyPremium };
+  return { ...state, login, logout, retry: verifyLogin };
 }

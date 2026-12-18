@@ -111,8 +111,10 @@ Repository-Namen muss dieser Pfad entsprechend angepasst werden.
 
 ## Nutzung
 
-1. **Login**: Mit Spotify einloggen (PKCE-OAuth-Flow). Ohne Premium
-   wird eine entsprechende Meldung angezeigt.
+1. **Login**: Mit Spotify einloggen (PKCE-OAuth-Flow). Spotify stellt
+   den Abo-Typ im Benutzerprofil nicht mehr bereit; die App kann Premium
+   beim Login daher nicht prüfen. Für die Wiedergabesteuerung ist weiterhin
+   ein Premium-Abo erforderlich.
 2. **Wiedergabe**: Aktueller Song (Titel, Künstler, Cover, Fortschritt)
    wird angezeigt, inkl. Play/Pause, Skip vor/zurück, Lautstärke.
    Voraussetzung: Auf irgendeinem Gerät (Handy, Lautsprecher, Desktop)
@@ -172,8 +174,8 @@ Repository-Namen muss dieser Pfad entsprechend angepasst werden.
 - **Spotify OAuth PKCE** (`src/spotify/auth.ts`): kein Client Secret,
   kein Backend nötig – Tokens (Access/Refresh) liegen in
   `localStorage` auf dem Gerät des Nutzers.
-- **Spotify Web API Wrapper** (`src/spotify/api.ts`): Playback-Status,
-  Play/Pause/Skip/Volume/Seek sowie Premium-Check.
+- **Spotify Web API Wrapper** (`src/spotify/api.ts`): Benutzerprofil,
+  Playback-Status sowie Play/Pause/Skip/Volume/Seek.
 - **IndexedDB via `idb`** (`src/storage/db.ts`): speichert
   Situationsbutton-Konfigurationen und lokale Sound-Dateien (als Blob)
   dauerhaft im Browser – keine Cloud, kein Server.

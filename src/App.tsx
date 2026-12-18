@@ -346,7 +346,7 @@ export default function App() {
       </header>
 
       {auth.profile && (
-        <p className="hint">Angemeldet als {auth.profile.displayName} (Premium)</p>
+        <p className="hint">Angemeldet als {auth.profile.displayName}</p>
       )}
 
       {playbackState.lastError && (

@@ -10,7 +10,6 @@ export interface SpotifyTokens {
 export interface SpotifyUserProfile {
   id: string;
   displayName: string;
-  product: string; // "premium" | "free" | "open" ...
 }
 
 export interface SpotifyDevice {

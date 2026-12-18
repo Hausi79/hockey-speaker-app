@@ -81,20 +81,7 @@ export async function getUserProfile(): Promise<SpotifyUserProfile> {
   return {
     id: json.id,
     displayName: json.display_name ?? json.id,
-    product: json.product ?? 'unknown',
   };
-}
-
-export async function requirePremium(): Promise<SpotifyUserProfile> {
-  const profile = await getUserProfile();
-  if (profile.product !== 'premium') {
-    throw new SpotifyApiError(
-      'Für die Steuerung wird ein Spotify Premium Account benötigt.',
-      403,
-      'PREMIUM_REQUIRED',
-    );
-  }
-  return profile;
 }
 
 export async function getCurrentPlayback(): Promise<PlaybackState | null> {
